@@ -26,16 +26,20 @@ const userInitial = computed(() => {
 });
 
 // --- FIREBASE AUTO-LOGIN LISTENER ---
-onAuthStateChanged(auth, (user) => {
-  if (user) {
+onAuthStateChanged(auth, async (user) => {
+  if (user && !store.isAdmin) {
       store.user = {
+          uid: user.uid,
           displayName: user.displayName || user.email.split('@')[0],
           email: user.email,
           photoURL: user.photoURL,
+          avatar: user.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(user.email)}&background=0ea5e9&color=fff`,
           role: 'client' 
       };
+      localStorage.setItem('ra_user_session', JSON.stringify(store.user));
+      await store.syncUserProfile();
 
-      // --- NEW: CATCH RETURN VISITS ---
+      // --- CATCH RETURN VISITS ---
       // If session storage is empty, they just opened a new tab!
       if (!sessionStorage.getItem('ra_session_active')) {
           sessionStorage.setItem('ra_session_active', 'true');

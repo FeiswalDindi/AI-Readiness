@@ -114,12 +114,24 @@ const handleGoogle = async () => {
 };
 
 const executeGoogleLogin = async () => {
+  errorMessage.value = '';
+  isLoading.value = true;
   try {
     const result = await signInWithPopup(auth, googleProvider);
     await store.googleLogin(result.user);
     await handleRedirect();
   } catch (error) {
-    errorMessage.value = `Google sign-in failed: ${error.message}`;
+    if (error.code === 'auth/popup-blocked') {
+      errorMessage.value = 'Pop-up was blocked by your browser. Please allow pop-ups or open this page in Chrome/Safari, or sign in with email below.';
+    } else if (error.code === 'auth/popup-closed-by-user' || error.code === 'auth/cancelled-popup-request') {
+      errorMessage.value = 'Google sign-in was cancelled. Please try again.';
+    } else if (error.code === 'auth/unauthorized-domain') {
+      errorMessage.value = 'This domain is not authorized for Google sign-in. Please visit ai-readiness-ruby.vercel.app or sign in with email below.';
+    } else {
+      errorMessage.value = `Google sign-in failed: ${error.message}`;
+    }
+  } finally {
+    isLoading.value = false;
   }
 };
 
