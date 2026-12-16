@@ -34,7 +34,7 @@ const emit = defineEmits(['close']);
            <div class="col-lg-4">
               <h6 class="text-gold fw-bold text-uppercase border-bottom border-gold pb-2 mb-3">Connect With Us</h6>
               <p class="small text-white-50 mb-4 pe-lg-4">
-                  Stay updated with our latest insights, case studies, and corporate news across our platforms.
+                  Stay updated with our latest research findings, survey milestones, and project updates across our platforms.
               </p>
               
               <div class="d-flex gap-3">

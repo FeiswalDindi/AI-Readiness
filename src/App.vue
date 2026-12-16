@@ -13,13 +13,17 @@ import { store } from './store';
 
 watch(() => store.content.logoUrl, (newUrl) => {
     if (newUrl) {
-        let link = document.querySelector("link[rel~='icon']");
-        if (!link) {
-            link = document.createElement('link');
+        const links = document.querySelectorAll("link[rel~='icon']");
+        if (links.length === 0) {
+            const link = document.createElement('link');
             link.rel = 'icon';
+            link.href = newUrl;
             document.head.appendChild(link);
+        } else {
+            links.forEach((link) => {
+                link.href = newUrl;
+            });
         }
-        link.href = newUrl;
     }
 }, { immediate: true });
 

@@ -1,0 +1,21 @@
+{
+  "name": "AI Readiness Project",
+  "short_name": "AI Readiness",
+  "description": "Measuring the impact of AI in educational institutions and rapidly evolving labor markets across East Africa.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1b2c57",
+  "theme_color": "#1b2c57",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

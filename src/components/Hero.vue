@@ -49,7 +49,7 @@ onUnmounted(() => { clearInterval(slideInterval); });
                 </transition>
                 
                 <div class="d-flex flex-column flex-md-row justify-content-center gap-3 animate-buttons w-100 px-4 px-md-0">
-                    <router-link to="/services" class="btn btn-gold btn-lg px-5 py-3 rounded-pill fw-bold shadow-lg w-sm-100">
+                    <router-link to="/focus/job-market" class="btn btn-gold btn-lg px-5 py-3 rounded-pill fw-bold shadow-lg w-sm-100">
                         {{ store.content.hero.buttonText }}
                     </router-link>
                     <router-link to="/contact" class="btn btn-outline-light btn-lg px-5 py-3 rounded-pill fw-bold w-sm-100">
@@ -67,10 +67,10 @@ onUnmounted(() => { clearInterval(slideInterval); });
 
                 <div class="mt-5 brand-permanent-box fade-in-up">
                     <hr class="brand-line">
-                    <h2 class="brand-title">STRATEGIC & ANALYTICS</h2>
-                    <h3 class="brand-subtitle">CONSULTING</h3>
+                    <h2 class="brand-title">AI READINESS</h2>
+                    <h3 class="brand-subtitle">PROJECT</h3>
                     <hr class="brand-line">
-                    <p class="brand-tagline"><i>Insight. &nbsp; Strategy. &nbsp; Impact.</i></p>
+                    <p class="brand-tagline"><i>Research. &nbsp; Education. &nbsp; Impact.</i></p>
                 </div>
 
             </div>

@@ -260,7 +260,7 @@ export const store = reactive({
             const firebaseUser = userCredential.user;
             
             loggedInUser = {
-                displayName: firebaseUser.displayName || 'Valued Client',
+                displayName: firebaseUser.displayName || 'Participant',
                 email: firebaseUser.email,
                 role: 'client',
                 uid: firebaseUser.uid,
@@ -287,7 +287,7 @@ export const store = reactive({
 
   async googleLogin(firebaseUser) {
     const loggedInUser = {
-        displayName: firebaseUser.displayName || 'Valued Client',
+        displayName: firebaseUser.displayName || 'Participant',
         email: firebaseUser.email,
         role: 'client',
         uid: firebaseUser.uid,

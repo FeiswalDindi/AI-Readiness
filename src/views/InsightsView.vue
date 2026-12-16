@@ -92,8 +92,8 @@ const handleImageError = (e) => {
         
         <div class="header-logo mx-auto mb-4 rounded-circle shadow-lg border border-4 border-gold overflow-hidden bg-transparent d-flex align-items-center justify-content-center" v-scroll-reveal style="width: 120px; height: 120px;">
             <img 
-                :src="store.content.logoUrl || 'https://ui-avatars.com/api/?name=AR&background=1b2c57&color=fff'" 
-                alt="Project Logo" 
+                :src="store.content.logoUrl || '/favicon.png'" 
+                alt="AI Readiness Project Logo" 
                 class="w-100 h-100"
                 style="object-fit: cover; transform: scale(1.15);"
             >

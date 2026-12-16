@@ -39,7 +39,7 @@ onAuthStateChanged(auth, (user) => {
       // If session storage is empty, they just opened a new tab!
       if (!sessionStorage.getItem('ra_session_active')) {
           sessionStorage.setItem('ra_session_active', 'true');
-          store.trackActivity("Session Resumed", `Client returned to the portal: ${user.email}`);
+          store.trackActivity("Session Resumed", `Participant returned to the portal: ${user.email}`);
       }
   }
 });
@@ -76,7 +76,7 @@ onUnmounted(() => {
       
       <router-link class="navbar-brand fw-bold brand-container" to="/" @click="closeMenu">
         <span class="brand-text" :class="[isScrolled ? 'text-navy shift-text' : 'text-white']">AI Readiness</span>
-        <img :src="store.content.logoUrl || 'https://ui-avatars.com/api/?name=AR&background=bea429&color=1b2c57'" alt="Project Logo" class="brand-logo" :class="{ 'show-logo': isScrolled }">
+        <img :src="store.content.logoUrl || '/favicon.png'" alt="AI Readiness Project Logo" class="brand-logo" :class="{ 'show-logo': isScrolled }">
       </router-link>
 
       <button class="navbar-toggler border-0" type="button" @click="toggleMenu" :aria-expanded="isMenuOpen">
@@ -99,7 +99,14 @@ onUnmounted(() => {
           </li>
           
           <li class="nav-item"><router-link class="nav-link" :class="isScrolled ? 'text-navy' : 'text-white'" to="/about" @click="closeMenu">About Us</router-link></li>
-          <li class="nav-item"><router-link class="nav-link" :class="isScrolled ? 'text-navy' : 'text-white'" to="/services" @click="closeMenu">Services</router-link></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" :class="isScrolled ? 'text-navy' : 'text-white'" href="#" data-bs-toggle="dropdown">Project Focus</a>
+            <ul class="dropdown-menu border-0 shadow-lg p-3 rounded-3">
+              <li><router-link class="dropdown-item" to="/focus/job-market" @click="closeMenu">Job Market Analysis</router-link></li>
+              <li><router-link class="dropdown-item" to="/focus/curriculum" @click="closeMenu">Curriculum Development</router-link></li>
+              <li><router-link class="dropdown-item" to="/focus/ai-tools" @click="closeMenu">AI Tool Adoption</router-link></li>
+            </ul>
+          </li>
           <li class="nav-item dropdown">
             <a class="nav-link dropdown-toggle" :class="isScrolled ? 'text-navy' : 'text-white'" href="#" data-bs-toggle="dropdown">Work With Us</a>
             <ul class="dropdown-menu border-0 shadow-lg p-3 rounded-3">
@@ -120,7 +127,7 @@ onUnmounted(() => {
             </a>
             <ul class="dropdown-menu dropdown-menu-end border-0 shadow-lg p-3 rounded-3 mt-2">
               <li class="px-2 pb-2 border-bottom mb-2">
-                  <span class="d-block fw-bold text-dark">{{ userData.displayName || 'Valued Client' }}</span>
+                  <span class="d-block fw-bold text-dark">{{ userData.displayName || 'Participant' }}</span>
                   <span class="badge bg-gold mt-1" v-if="userData.role === 'admin'">Administrator</span>
               </li>
               <li v-if="userData.role === 'admin'"><router-link class="dropdown-item text-navy" to="/admin" @click="closeMenu">⚙️ Admin Panel</router-link></li>
