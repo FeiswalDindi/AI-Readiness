@@ -202,11 +202,11 @@ onUnmounted(() => {
 .bg-solid .navbar-toggler-icon { filter: invert(0); }
 
 /* BRANDING */
-.brand-container { position: relative; display: flex; align-items: center; height: 40px; min-width: 230px; overflow: hidden; }
+.brand-container { position: relative; display: flex; align-items: center; height: 46px; min-width: 230px; overflow: hidden; }
 .brand-text { font-size: 1.5rem; transition: all 0.4s ease-in-out; position: absolute; left: 0; top: 50%; transform: translateY(-50%); }
-.shift-text { left: 50px; }
-.brand-logo { position: absolute; left: 0; width: 40px; height: 40px; border-radius: 50%; object-fit: cover; opacity: 0; transform: translateY(150%) scale(1.15); transition: all 0.4s ease-in-out; }
-.show-logo { opacity: 1; transform: translateY(0) scale(1.15); }
+.shift-text { left: 52px; }
+.brand-logo { position: absolute; left: 2px; top: 50%; width: 40px; height: 40px; aspect-ratio: 1 / 1; border-radius: 50%; object-fit: cover; border: 2px solid #bea429; opacity: 0; transform: translateY(150%); transition: all 0.4s ease-in-out; }
+.show-logo { opacity: 1; transform: translateY(-50%); }
 
 /* AVATAR STYLES */
 .user-avatar-small { width: 32px; height: 32px; border-radius: 50%; overflow: hidden; background: #1b2c57; display: flex; align-items: center; justify-content: center; }

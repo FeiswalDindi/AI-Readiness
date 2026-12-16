@@ -2,7 +2,7 @@
 
 [![Live Site](https://img.shields.io/badge/Live%20Site-ai--readiness--ruby.vercel.app-1b2c57?style=flat-square)](https://ai-readiness-ruby.vercel.app/)
 
-![AI Readiness Project Preview](public/og-preview.png)
+![AI Readiness Project Preview](public/og-preview.jpg)
 
 A Vue 3 web platform for the **AI Readiness Project** — measuring the impact of Artificial Intelligence in educational institutions and rapidly evolving labor markets across East Africa.
 

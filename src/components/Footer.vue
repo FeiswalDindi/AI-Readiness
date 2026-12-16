@@ -34,7 +34,7 @@ const handleAdminClick = () => {
         
         <div class="col-lg-4 col-md-6">
           <h5 class="fw-bold mb-3 d-flex align-items-center gap-2">
-            <img :src="store.content.logoUrl || '/favicon.png'" class="rounded" width="30" height="30" alt="AI Readiness Project Logo">
+            <img :src="store.content.logoUrl || '/favicon.png'" class="rounded-circle border border-warning" style="width: 34px; height: 34px; object-fit: cover; aspect-ratio: 1 / 1;" alt="AI Readiness Project Logo">
             <span class="text-white">AI Readiness</span>
           </h5>
           <p class="text-white-50 small mb-4 pe-lg-4">

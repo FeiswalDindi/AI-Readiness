@@ -494,8 +494,8 @@ const generateReport = () => {
               <div class="col-md-3">
                   <label class="form-label small fw-bold text-muted text-uppercase ls-1">Project Logo URL</label>
                   <div class="d-flex gap-2">
-                      <div v-if="draftContent.logoUrl" class="border rounded-0 shadow-sm overflow-hidden flex-shrink-0" style="width: 48px; height: 48px;">
-                          <img :src="draftContent.logoUrl" class="w-100 h-100 object-fit-cover" alt="Preview">
+                      <div v-if="draftContent.logoUrl" class="border rounded-circle shadow-sm overflow-hidden flex-shrink-0" style="width: 48px; height: 48px; aspect-ratio: 1 / 1;">
+                          <img :src="draftContent.logoUrl" class="w-100 h-100 object-fit-cover rounded-circle" alt="Preview">
                       </div>
                       <div class="input-group">
                           <input type="url" v-model="draftContent.logoUrl" class="form-control bg-light border-0 py-3" placeholder="https://example.com/logo.jpg">

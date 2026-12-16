@@ -11,19 +11,58 @@ import FloatingWhatsApp from './components/FloatingWhatsApp.vue';
 import { onMounted, watch } from 'vue';
 import { store } from './store';
 
-watch(() => store.content.logoUrl, (newUrl) => {
-    if (newUrl) {
-        const links = document.querySelectorAll("link[rel~='icon']");
-        if (links.length === 0) {
-            const link = document.createElement('link');
-            link.rel = 'icon';
-            link.href = newUrl;
-            document.head.appendChild(link);
-        } else {
-            links.forEach((link) => {
-                link.href = newUrl;
-            });
+const applyFaviconHref = (href) => {
+    const links = document.querySelectorAll("link[rel~='icon']");
+    if (links.length === 0) {
+        const link = document.createElement('link');
+        link.rel = 'icon';
+        link.type = 'image/png';
+        link.href = href;
+        document.head.appendChild(link);
+    } else {
+        links.forEach((link) => {
+            link.href = href;
+        });
+    }
+};
+
+// Always clip any dynamic logo into a crisp circular PNG for the browser favicon
+const makeCircularFavicon = (srcUrl) => new Promise((resolve) => {
+    const img = new Image();
+    if (!srcUrl.startsWith('data:')) {
+        img.crossOrigin = 'anonymous';
+    }
+    img.onload = () => {
+        try {
+            const size = 128;
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            ctx.beginPath();
+            ctx.arc(size / 2, size / 2, size / 2, 0, Math.PI * 2);
+            ctx.closePath();
+            ctx.clip();
+
+            const minSide = Math.min(img.naturalWidth || img.width, img.naturalHeight || img.height);
+            const sx = ((img.naturalWidth || img.width) - minSide) / 2;
+            const sy = ((img.naturalHeight || img.height) - minSide) / 2;
+            ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+            resolve(canvas.toDataURL('image/png'));
+        } catch (e) {
+            resolve('/favicon.png');
         }
+    };
+    img.onerror = () => resolve('/favicon.png');
+    img.src = srcUrl;
+});
+
+watch(() => store.content.logoUrl, async (newUrl) => {
+    if (newUrl) {
+        const circularDataUrl = await makeCircularFavicon(newUrl);
+        applyFaviconHref(circularDataUrl);
+    } else {
+        applyFaviconHref('/favicon.png');
     }
 }, { immediate: true });
 

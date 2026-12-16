@@ -90,12 +90,12 @@ const handleImageError = (e) => {
     >
       <div class="container py-5 position-relative z-2 mt-4">
         
-        <div class="header-logo mx-auto mb-4 rounded-circle shadow-lg border border-4 border-gold overflow-hidden bg-transparent d-flex align-items-center justify-content-center" v-scroll-reveal style="width: 120px; height: 120px;">
+        <div class="header-logo mx-auto mb-4 rounded-circle shadow-lg border border-4 border-gold overflow-hidden bg-transparent d-flex align-items-center justify-content-center" v-scroll-reveal style="width: 130px; height: 130px; aspect-ratio: 1 / 1;">
             <img 
                 :src="store.content.logoUrl || '/favicon.png'" 
                 alt="AI Readiness Project Logo" 
-                class="w-100 h-100"
-                style="object-fit: cover; transform: scale(1.15);"
+                class="w-100 h-100 rounded-circle"
+                style="object-fit: cover;"
             >
         </div>
 

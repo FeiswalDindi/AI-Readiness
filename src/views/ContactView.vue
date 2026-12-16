@@ -204,8 +204,9 @@ const submitForm = async () => {
 }
 
 .hero-logo {
-    width: 500px; 
-    height: 350px; 
+    width: 320px; 
+    height: 320px;
+    aspect-ratio: 1 / 1;
     border-radius: 50%;
     object-fit: cover;
     border: 4px solid #bea429;
@@ -297,8 +298,8 @@ const submitForm = async () => {
 
 @media (max-width: 768px) {
     .hero-logo {
-        width: 180px;
-        height: 180px;
+        width: 200px;
+        height: 200px;
     }
 }
 </style>

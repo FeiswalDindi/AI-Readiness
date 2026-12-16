@@ -332,7 +332,7 @@ onUnmounted(() => {
                             <div class="d-flex align-items-center mb-3">
                                 <!-- Top Left: AR Avatar -->
                                 <div class="me-3">
-                                    <img :src="store.content.logoUrl || '/favicon.png'" class="rounded-circle shadow-sm border border-white" style="width: 48px; height: 48px;" alt="AI Readiness Project">
+                                    <img :src="store.content.logoUrl || '/favicon.png'" class="rounded-circle shadow-sm border border-white" style="width: 48px; height: 48px; object-fit: cover; aspect-ratio: 1 / 1;" alt="AI Readiness Project">
                                 </div>
                                 
                                 <div>
