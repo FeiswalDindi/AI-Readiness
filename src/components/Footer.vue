@@ -58,6 +58,8 @@ const handleAdminClick = () => {
             <li><router-link to="/about" class="footer-link">About Research</router-link></li>
             <li><router-link to="/careers" class="footer-link">Get Involved</router-link></li>
             <li><router-link to="/insights" class="footer-link">Insights & Findings</router-link></li>
+            <li><a href="/privacy" class="footer-link">Privacy Policy</a></li>
+            <li><a href="/terms" class="footer-link">Terms of Service</a></li>
             <li>
                 <a href="#" @click.prevent="handleAdminClick" class="footer-link text-white-50">
                     Administration
@@ -85,6 +87,10 @@ const handleAdminClick = () => {
       <hr class="border-secondary my-4 opacity-25">
       <div class="text-center small text-white-50">
         &copy; {{ currentYear }} AI Readiness Project. All Rights Reserved.
+        <span class="mx-2">&middot;</span>
+        <a href="/privacy" class="footer-link text-white-50">Privacy Policy</a>
+        <span class="mx-2">&middot;</span>
+        <a href="/terms" class="footer-link text-white-50">Terms of Service</a>
       </div>
     </div>
   </footer>
